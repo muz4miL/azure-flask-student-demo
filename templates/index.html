@@ -1,21 +1,25 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Azure Flask Student Demo — Student Management</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
+
 <body>
     <div class="page-shell">
         <header class="topbar">
             <div class="brand">
                 <div class="brand-mark" aria-hidden="true">AF</div>
                 <div>
-                    <p class="eyebrow">University DevOps Practical</p>
+                    <p class="eyebrow">Version 2 — Automatically deployed using GitHub Actions CI/CD!</p>
                     <h1>Azure Flask Student Demo</h1>
                 </div>
             </div>
@@ -48,18 +52,18 @@
             </section>
 
             {% with messages = get_flashed_messages(with_categories=true) %}
-                {% if messages %}
-                    <section class="alerts" aria-live="polite">
-                        {% for category, message in messages %}
-                            <div class="alert alert-{{ category }}" role="alert">
-                                <span class="alert-badge">
-                                    {{ "Success" if category == "success" else "Error" }}
-                                </span>
-                                <p>{{ message }}</p>
-                            </div>
-                        {% endfor %}
-                    </section>
-                {% endif %}
+            {% if messages %}
+            <section class="alerts" aria-live="polite">
+                {% for category, message in messages %}
+                <div class="alert alert-{{ category }}" role="alert">
+                    <span class="alert-badge">
+                        {{ "Success" if category == "success" else "Error" }}
+                    </span>
+                    <p>{{ message }}</p>
+                </div>
+                {% endfor %}
+            </section>
+            {% endif %}
             {% endwith %}
 
             <section class="workspace-grid">
@@ -69,42 +73,43 @@
                             <h2>Student Directory</h2>
                             <p class="panel-subtitle">Registered students displayed from in-memory sample data.</p>
                         </div>
-                        <span class="count-chip">{{ total_students }} {{ "record" if total_students == 1 else "records" }}</span>
+                        <span class="count-chip">{{ total_students }} {{ "record" if total_students == 1 else "records"
+                            }}</span>
                     </div>
 
                     {% if students %}
-                        <div class="table-wrap">
-                            <table>
-                                <thead>
-                                    <tr>
-                                        <th scope="col">ID</th>
-                                        <th scope="col">Name</th>
-                                        <th scope="col">Program</th>
-                                        <th scope="col">Semester</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    {% for student in students %}
-                                        <tr>
-                                            <td>
-                                                <span class="id-badge">{{ student.id }}</span>
-                                            </td>
-                                            <td class="student-name">{{ student.name }}</td>
-                                            <td>
-                                                <span class="program-pill">{{ student.program }}</span>
-                                            </td>
-                                            <td>
-                                                <span class="semester-tag">Sem {{ student.semester }}</span>
-                                            </td>
-                                        </tr>
-                                    {% endfor %}
-                                </tbody>
-                            </table>
-                        </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th scope="col">ID</th>
+                                    <th scope="col">Name</th>
+                                    <th scope="col">Program</th>
+                                    <th scope="col">Semester</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for student in students %}
+                                <tr>
+                                    <td>
+                                        <span class="id-badge">{{ student.id }}</span>
+                                    </td>
+                                    <td class="student-name">{{ student.name }}</td>
+                                    <td>
+                                        <span class="program-pill">{{ student.program }}</span>
+                                    </td>
+                                    <td>
+                                        <span class="semester-tag">Sem {{ student.semester }}</span>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
                     {% else %}
-                        <div class="empty-state">
-                            <p>No students are currently listed. Use the form to add a student.</p>
-                        </div>
+                    <div class="empty-state">
+                        <p>No students are currently listed. Use the form to add a student.</p>
+                    </div>
                     {% endif %}
                 </div>
 
@@ -119,41 +124,21 @@
                     <form action="{{ url_for('add_student') }}" method="POST" class="student-form" novalidate>
                         <div class="field">
                             <label for="student-id">Student ID</label>
-                            <input
-                                id="student-id"
-                                name="id"
-                                type="text"
-                                placeholder="e.g., STU-105"
-                                value="{{ form_data.get('id', '') }}"
-                                required
-                                autocomplete="off"
-                            >
+                            <input id="student-id" name="id" type="text" placeholder="e.g., STU-105"
+                                value="{{ form_data.get('id', '') }}" required autocomplete="off">
                         </div>
 
                         <div class="field">
                             <label for="student-name">Full Name</label>
-                            <input
-                                id="student-name"
-                                name="name"
-                                type="text"
-                                placeholder="e.g., Ayesha Khan"
-                                value="{{ form_data.get('name', '') }}"
-                                required
-                                autocomplete="name"
-                            >
+                            <input id="student-name" name="name" type="text" placeholder="e.g., Ayesha Khan"
+                                value="{{ form_data.get('name', '') }}" required autocomplete="name">
                         </div>
 
                         <div class="field">
                             <label for="student-program">Program</label>
-                            <input
-                                id="student-program"
-                                name="program"
-                                type="text"
-                                list="program-suggestions"
-                                placeholder="e.g., B.S. Computer Science"
-                                value="{{ form_data.get('program', '') }}"
-                                required
-                            >
+                            <input id="student-program" name="program" type="text" list="program-suggestions"
+                                placeholder="e.g., B.S. Computer Science" value="{{ form_data.get('program', '') }}"
+                                required>
                             <datalist id="program-suggestions">
                                 <option value="B.S. Computer Science">
                                 <option value="B.S. Software Engineering">
@@ -165,16 +150,8 @@
 
                         <div class="field">
                             <label for="student-semester">Semester (1–12)</label>
-                            <input
-                                id="student-semester"
-                                name="semester"
-                                type="number"
-                                min="1"
-                                max="12"
-                                placeholder="e.g., 4"
-                                value="{{ form_data.get('semester', '') }}"
-                                required
-                            >
+                            <input id="student-semester" name="semester" type="number" min="1" max="12"
+                                placeholder="e.g., 4" value="{{ form_data.get('semester', '') }}" required>
                         </div>
 
                         <button type="submit" class="submit-btn">Add Student</button>
@@ -188,4 +165,5 @@
         </footer>
     </div>
 </body>
+
 </html>
